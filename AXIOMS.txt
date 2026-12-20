@@ -1,0 +1,10 @@
+'greedy_strategy_certificate' does not depend on any axioms
+'ordinary_strategy_certificate' does not depend on any axioms
+'greedy_obligations' does not depend on any axioms
+'ordinary_rows' does not depend on any axioms
+'guard_terminals_complete' does not depend on any axioms
+'singleton_count_bound' depends on axioms: [propext, Quot.sound]
+'common_neighbors' depends on axioms: [propext, Quot.sound]
+'finish_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'untouched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'terminal_colors' does not depend on any axioms

@@ -1,0 +1,140 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\emergencystretch=1em
+\usepackage[hidelinks]{hyperref}
+\addtolength{\textwidth}{.46in}
+\addtolength{\oddsidemargin}{-.23in}
+\addtolength{\evensidemargin}{-.23in}
+\newtheorem{theorem}{Theorem}
+\title[Game Grundy and game chromatic numbers]{An unbounded gap between the game Grundy and game chromatic numbers}
+\author{K\"oksal Berkay Denkta\c{s}}
+\thanks{ORCID: \href{https://orcid.org/0009-0008-9261-1007}{0009-0008-9261-1007}.}
+\date{}
+\begin{document}
+\raggedbottom
+
+\begin{abstract}
+I construct connected tripartite graphs on $2N+6$ vertices with game chromatic number $6$ and game Grundy number $N+2$, for every $N\ge11$. This answers the second part of Havet and Zhu's 2011 Problem~5. Six additional vertices preserve Bob's pairing strategy on a crown under first fit, while allowing Alice to break it when she can choose colors. Two small strategy tables suffice to prove unbounded separation. A separate finite computation gives the exact game chromatic number uniformly in $N$.
+\end{abstract}
+\maketitle
+
+\section{Two games on the same graph}
+On a finite simple graph Alice and Bob alternately color one uncolored vertex, Alice first, without passes. In the ordinary game either player may use any color from a fixed palette absent from the chosen vertex's neighborhood. Alice wins if the whole graph is colored. Bob wins as soon as a blank vertex has no legal color. The game chromatic number $\chi_g$ is the least winning palette size for Alice.
+
+In the greedy game the players choose only the vertex. It receives the least positive integer absent from its colored neighbors. Alice minimizes and Bob maximizes the largest color used, equivalently the number of colors. Write $\Gamma_g$ for the value under optimal play.
+
+Havet and Zhu asked whether $\Gamma_g\le\chi_g$ always holds and, if it fails, how large $\Gamma_g$ can be compared with $\chi_g$ \cite[Problem~5, p.~6]{hz}. Peter Graham's eleven-vertex example gives $(\chi_g,\Gamma_g)=(5,6)$ \cite[Theorem~1]{graham}. I answer the second question by keeping $\chi_g$ fixed. In the reverse direction, Krawczyk and Walczak \cite[Theorem~7]{kw} obtained unbounded $\chi_g$ even with bounded ordinary Grundy number, the maximum over all vertex orders and hence an upper bound on $\Gamma_g$.
+
+\begin{theorem}
+For every $N\ge 11$ there is a connected tripartite graph $G_N$ on $2N+6$ vertices with $\chi_g(G_N)=6$ and $\Gamma_g(G_N)=N+2$.
+\end{theorem}
+
+The crown consists of $N$ pairs $L_i,R_i$, called mates. Its edges are $L_iR_j$ for $i\ne j$. On the crown alone Bob can answer each move at its mate, forcing $N$ colors under first fit \cite[Proposition~2]{hz}. With free color choice the same response, copying Alice's color, defeats every palette smaller than $N$. The challenge is to preserve just the greedy strategy.
+
+I add six vertices called guards. The diagram specifies all edges meeting a guard. The left class consists of $L_1,\ldots,L_N,a,b$, the right class of $R_1,\ldots,R_N,c,d$. These classes and $\{e,f\}$ are independent. The graph is connected and $e,L_1,R_2$ form a triangle.
+\[
+\begin{array}{c|ccc}
+\text{guards}&a,b&c,d&e,f\\ \hline
+\text{crown neighbors}&\text{all }R_j&\text{all }L_i&\text{both sides}
+\end{array}
+\qquad
+\begin{array}{c}
+\text{guard subgraph}\\
+d\! -\! a\! -\! e\quad b\! -\! c\quad f
+\end{array}
+\]
+For example, after $e$ and then $b$ both receive 1, playing $a$ forces 2 under first fit, and Bob can answer at $c$ with 2. Both sides then see both colors. With free choice Alice can instead give $d$ color 2. Now only the left side sees 2, and $a$ cannot copy 2 because it sees $d$. Bob can still play $f$ with 2, leading to row $010212$. Section~6 lists the responses on guards.
+
+\section{Bob's greedy strategy}
+Call the guard position \emph{balanced} if every guard color is forbidden on both crown sides by the guards alone. Starting from a balanced position, Bob does the following after a crown move: he colors the mate. Before an Alice crown move, every previously touched pair is already complete and monochromatic. Both vertices of a new pair therefore see the same colors outside their pair: all used guard colors and all previous pair colors. The mate receives the same new color. This color is now unavailable on every other pair and at every uncolored guard, since each guard sees at least one crown side.
+
+On a guard move, Bob responds on a guard according to the first strategy table below. Previously paired colors can be removed from the ordered palette for this local computation: each is forbidden at every guard from its creation onward, and it was not previously used at a guard. For instance, a first pair colored 1 makes table color 1 stand for actual color 2. More generally a new pair takes the least unused color, above all colors already used since first fit leaves no gaps. Deleting it leaves all earlier guard ranks unchanged. At the next guard move both the forbidden guard colors and the least available color are read in this reduced order. The table keeps the guard position balanced after every guard round. It ends with two distinct guard colors, neither of which colors any crown pair. This forces at least $N+2$ colors.
+
+\section{Alice's greedy upper bound}
+Alice need only open at $e$. I show that every subsequent ordering uses at most $N+2$ colors. The opening excludes 1 from the whole crown and from $a$. Thus $d$ and $f$ get 1, and the earlier of $b,c$ gets 1 as well.
+
+The only potential difficulty is a right crown vertex seeing distinct colors greater than 1 on $a$ and $b$. If $b$ gets more than 1, then $c$ was colored 1 before it. Every guard neighbor of either $a$ or $b$ therefore has color 1 in this case. If their colors were $p<q$ in either order, with $p>1$, the vertex receiving $q$ would need an earlier neighbor of color $p$. This would have to be a right crown vertex, adjacent also to the guard of color $p$, contradicting properness.
+
+Consequently each right crown vertex sees at most two guard colors, and the same holds on the left since $d,e,f$ all get 1. Together with $N-1$ crown neighbors this gives at most $N+1$ forbidden colors. Each of $a,b,c$ sees at most $N$ crown colors and at most one guard color. This proves the bound for every vertex.
+
+\section{Ordinary play without extensive search}
+For separation alone a palette of twelve suffices. Alice first protects one color on one crown side, meaning it remains legal at all blanks there under every continuation. She then finishes the guards and protects a color on the other side.
+
+Alice follows the ordinary table in Section~6, starting with $e=1$. If a Bob guard reply leaves some color blocked by guards on just one side, she copies it to the other side. That guard color excludes any opposite crown use, and the copy prevents any guard seeing its side from using it. If Bob plays the first crown move before such an imbalance, Alice copies his color to a different vertex on the same side. This is legal since guard adjacency is uniform and the opposite crown is blank. Every opposite vertex sees at least one of the two copies. Again the color is protected. The table excludes a balanced finish on the guards.
+
+Let Bob's move triggering the copy be move $t$. After Alice copies, at most $t$ colors have appeared. She now fills guards on her turns, using 1 when legal and a fresh color otherwise. Since $e=1$, no crown vertex or $a$ can use 1. Thus only $a$ and at most one endpoint of $bc$ can require a fresh color on these turns. If Alice makes $r$ such guard moves, then $r\le 7-t$ since at least $t-1$ guards were colored before the copy.
+
+Up to Alice's next crown turn after the copy and guard completion, Bob makes $r+1$ further moves, including the reply to the copy. At most
+\[
+ t+2+(r+1)\le 10\quad\text{colors and}\quad
+ t+1+2r+1\le 16-t\le14\quad\text{moves}
+\]
+have been used. Six moves colored guards, so at most eight pairs have been touched. Alice uses the protected color on her side of an untouched pair. If Bob colors its mate, his color is safe forever on that side since all guards are finished and the only opposite nonneighbor is already colored. Otherwise Bob introduces at most one further color and Alice uses a fresh color on the mate, with the same effect. The twelfth color is thus available if needed. Both sides can now always finish.
+
+\section{Exact ordinary value}
+I test palettes separately, without assuming that winning is monotone in the palette size. The search asks whether a specified player can force a sufficient winning condition within $h\le10$ moves. The state has six guard colors and the sorted multiset of nonzero ordered pairs $(\operatorname{color}(L_i),\operatorname{color}(R_i))$; zero means blank. All untouched pairs are indistinguishable and one virtual pair represents them. After $j\le h$ moves at least $N-j\ge1$ pairs remain untouched, even at a leaf. Before a move at least two remain. Thus a move on the virtual pair adds its changed profile and leaves a virtual pair. All omitted vertices are blank and each has the same legal colors as its representative. Try each blank guard and each blank side of each distinct profile, including the virtual one. Permuting whole pairs preserves adjacency. Colors already introduced are tested literally; among unused colors only the next unused label is required by ordinary palette symmetry. Check each option against the literal graph adjacency, including the exception for mates. Multiplicities of partial pair profiles are retained when making a move.
+
+There are two terminal tests. Bob succeeds if any uncolored vertex has no legal color. Alice succeeds if $e,f$ are colored and every uncolored vertex in the left class has a common safe color blocked at all right blanks, and conversely. No future legal move can block these safe colors, because each class is independent and its safe color can never be used on the other class. To test whether the specified player can reach its terminal condition, take the disjunction of continuations on that player's turn and the conjunction on the other turn, with failure if the horizon runs out first. Induction on the remaining horizon now gives the same answer on the compressed and full boards. The function \texttt{literal} in \texttt{audit.py} returns true for each row below. The last column counts distinct cached positions.
+\[
+\begin{array}{cccr}
+\text{palette}&h&\text{player}&\text{positions}\\ \hline
+3&5&\mathrm{Bob}&733\\
+4&8&\mathrm{Bob}&30\,031\\
+5&10&\mathrm{Bob}&117\,436\\
+6&9&\mathrm{Alice}&19\,129
+\end{array}
+\]
+Palettes of size at most two cannot color the triangle. Thus the exact ordinary value is 6. The proof of unboundedness does not depend on this larger finite check.
+
+\section{The two small certificates}
+In the ordinary table rename colors in order of first appearance. In the greedy table omit completed pair colors as in Section~2. Rows are six guard colors in the order $abcdef$, with zero for a blank. The first table gives Bob's vertex in response to each possible Alice guard vertex; both use first fit.
+\[
+\begin{array}{r|l@{\qquad}r|l}
+000000&a:c,\ b:d,\ c:a,\ d:b,\ e:b,\ f:a&101000&b:d,\ d:b,\ e:b,\ f:e\\
+121200&e:f,\ f:e&121020&d:f,\ f:d\\
+101021&b:d,\ d:b&010100&a:c,\ c:a,\ e:f,\ f:e\\
+212100&e:f,\ f:e&010111&a:c,\ c:a\\
+010010&a:c,\ c:a,\ d:f,\ f:d&212010&d:f,\ f:d\\
+100001&b:e,\ c:e,\ d:e,\ e:b&110021&c:d,\ d:c\\
+100221&b:c,\ c:b&&
+\end{array}
+\]
+The only terminal guard rows are $121221$, $212111$, and $112221$. The ordinary table gives Alice's vertex and freely chosen color:
+\[
+\begin{array}{r|c@{\quad}r|c@{\quad}r|c}
+000000&e1&010010&d2&010212&c2\\
+001010&b2&021210&f1&021012&a3\\
+000110&c1&001111&a2&001112&a3\\
+000011&b2&020211&c1&000012&d2\\
+020212&c1&001212&a3&002212&a3
+\end{array}
+\]
+For each ordinary row, every legal Bob guard reply (including one representative fresh color) creates imbalance or reaches another listed row. Each continuation colors two more guards, so the certificate cannot loop.
+
+\section{Growth in the order of the graph}
+Here $\Gamma_g(G_N)=|V(G_N)|/2-1$. To see why the leading coefficient is best possible, recall that singleton color classes in any first-fit coloring induce a clique: the vertex with a larger singleton color must see the unique vertex with each smaller singleton color. For $n$ vertices and clique number $\omega$, at most $\omega$ singleton classes and at least two vertices per other class give at most $(n+\omega)/2$ colors. Thus $\Gamma_g\le(n+\chi_g)/2$. The family attains leading coefficient $1/2$ with $\chi_g=6$.
+
+\newpage
+\section*{Reproducibility and AI usage}
+The file \texttt{Audit.lean} checks the two finite tables and auxiliary implications. The file \texttt{audit.py} checks the tables independently and evaluates the four ordinary games of Section~5. Its small greedy games ($2\le N\le5$) are additional tests. The strategy arguments, the interpretation of the tables and the proof of the uniform reduction are given here. The minimax computation is outside Lean.
+
+I used GPT-6.2 Astra Ultra and other OpenAI tools to find the graph, develop the strategies and proofs, draft the manuscript and prepare the verification code.
+
+\begin{thebibliography}{9}
+\bibitem{hz}
+F.~Havet and X.~Zhu, The game Grundy number of graphs,
+\href{https://inria.hal.science/inria-00600738v1/document}{INRIA RR-7646, version 1} (June 2011). J. Comb. Optim. 25 (2013), 752--765,
+\href{https://doi.org/10.1007/s10878-012-9513-8}{doi:10.1007/s10878-012-9513-8}.
+\bibitem{kw}
+T.~Krawczyk and B.~Walczak, Asymmetric coloring games on incomparability
+graphs, \href{https://arxiv.org/abs/1503.04748}{arXiv:1503.04748}, 2015.
+\bibitem{graham}
+P.~Graham, Greedy play can require more colors in the coloring game,
+\href{https://hexagonmath.org/pdf/2611.00872v1}{Hexagon 2611.00872v1}, 2026.
+\end{thebibliography}
+\end{document}
